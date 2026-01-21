@@ -41,8 +41,8 @@ export default function PromptBuilder() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-indigo-950 to-gray-900 text-gray-100 px-4 py-10">
-      <div className="mx-auto max-w-5xl">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-950 via-indigo-950 to-gray-900 text-gray-100 px-4 py-10">
+      <div className="mx-auto flex-1 flex flex-col items-center">
         {/* Header */}
         <div className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300 bg-clip-text text-transparent">
@@ -53,24 +53,10 @@ export default function PromptBuilder() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
-          {/* Left */}
-          <div className="space-y-6">
-            {/* Role */}
-            <div className="bg-gray-900/60 border border-gray-800 rounded-xl p-5">
-              <label className="block text-sm font-medium text-gray-300 mb-2">
-                You are a ...
-              </label>
-              <input
-                type="text"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                placeholder="senior React developer with 10+ years experience"
-                className="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-3 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-indigo-500/40"
-              />
-            </div>
-
-            {/* Task */}
+        {/* Main Layout */}
+        <div className="flex flex-col md:flex-row gap-6 lg:gap-8">
+          {/* Left: Task / Instruction */}
+          <div className="space-y-6 w-[600px]">
             <div className="bg-gray-900/60 border border-gray-800 rounded-xl p-5">
               <label className="block text-sm font-medium text-gray-300 mb-2">
                 Task / Instruction
@@ -102,8 +88,8 @@ export default function PromptBuilder() {
             </div>
           </div>
 
-          {/* Right */}
-          <div className="bg-gray-900/70 border border-gray-800 rounded-xl p-6 flex flex-col">
+          {/* Right: Generated Prompt */}
+          <div className="bg-gray-900/70 border border-gray-800 rounded-xl p-6 flex flex-col w-[600px]">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-semibold text-indigo-300">
                 Your Prompt
@@ -119,7 +105,8 @@ export default function PromptBuilder() {
               )}
             </div>
 
-            <div className="flex-1 bg-gray-950 rounded-lg p-5 border border-gray-800 font-mono text-sm text-gray-300 whitespace-pre-wrap overflow-auto">
+            {/* ✅ ALWAYS SCROLLABLE PROMPT BOX */}
+            <div className="h-[250px] bg-gray-950 rounded-lg p-5 border border-gray-800 font-mono text-sm text-gray-300 whitespace-pre-wrap overflow-y-scroll scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
               {prompt || (
                 <div className="h-full flex items-center justify-center text-gray-600 italic">
                   Generated prompt will appear here...
@@ -135,6 +122,11 @@ export default function PromptBuilder() {
           </div>
         </div>
       </div>
+
+      {/* Footer */}
+      <footer className="mt-10 text-center">
+        <h3 className="text-gray-400">Builder UI by @thetsinut</h3>
+      </footer>
     </div>
   );
 }
